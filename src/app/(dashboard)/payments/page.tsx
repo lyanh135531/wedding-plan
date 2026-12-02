@@ -2,23 +2,20 @@
 
 import * as React from 'react';
 import { PageShell } from '@/components/layout/PageShell';
-import { LiveFinanceWorkspace } from '@/components/modules/finance/LiveFinanceWorkspace';
-
-const h = React.createElement;
+import { LivePaymentsWorkspace } from '@/components/modules/finance/LivePaymentsWorkspace';
 
 export default function PaymentsPage() {
-
-  return h(
-    PageShell,
-    {
-      title: 'Thanh Toán & Chi',
-      breadcrumbs: [
+  return (
+    <PageShell
+      title="Thanh Toán & Chi"
+      breadcrumbs={[
         { label: 'Trang chủ', href: '/overview' },
-        { label: 'Thanh toán', href: '/payments' },
-      ],
-      showScopeSelector: true,
-      maxWidth: 'standard',
-    },
-    h(LiveFinanceWorkspace, { view: 'payments' })
+        { label: 'Thanh toán & Chi', href: '/payments' },
+      ]}
+      showScopeSelector
+      maxWidth="standard"
+    >
+      <LivePaymentsWorkspace />
+    </PageShell>
   );
 }

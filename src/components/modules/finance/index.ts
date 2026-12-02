@@ -13,3 +13,5 @@ export * from './BudgetPaymentModal';
 export * from './BudgetScheduleModal';
 export * from './LiveBudgetWorkspace';
 export * from './budgetHelpers';
+export * from './paymentHelpers';
+export * from './LivePaymentsWorkspace';
