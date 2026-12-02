@@ -15,3 +15,5 @@ export * from './LiveBudgetWorkspace';
 export * from './budgetHelpers';
 export * from './paymentHelpers';
 export * from './LivePaymentsWorkspace';
+export * from './fundHelpers';
+export * from './LiveFundWorkspace';
