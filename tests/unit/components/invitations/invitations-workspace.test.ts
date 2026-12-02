@@ -214,6 +214,7 @@ describe('Invitations Workspace Helpers & UI', () => {
       )
     );
 
+    expect(html).toContain('bg-[#173C33]');
     expect(html).toContain('Danh Sách Thiệp Mời');
     expect(html).toContain('Tiệc Cưới Chính');
     expect(html).toContain('Tạo thiệp mới');
