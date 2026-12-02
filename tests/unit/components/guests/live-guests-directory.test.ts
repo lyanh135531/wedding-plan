@@ -2,8 +2,10 @@ import { describe, it, expect, vi } from 'vitest';
 import * as React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { RoleProvider } from '@/context/RoleContext';
+import { EventScopeProvider } from '@/context/EventScopeContext';
 import {
   CompactGuestList,
+  LiveGuestsDirectory,
   computeGuestStats,
   filterLiveGuests,
 } from '@/components/modules/guests/LiveGuestsDirectory';
@@ -250,5 +252,27 @@ describe('LiveGuestsDirectory compact layout helpers and view', () => {
     expect(html).not.toContain('Mời dự buổi');
     expect(html).not.toContain('Sửa hồ sơ');
     expect(html).not.toContain('Xóa khách mời');
+  });
+
+  it('renders LiveGuestsDirectory luxury Forest Emerald hero and filter controls', () => {
+    const html = renderToStaticMarkup(
+      h(
+        RoleProvider,
+        { initialRole: 'owner' },
+        h(
+          EventScopeProvider,
+          { initialEvents: [{ id: EVENT_ID, name: 'Tiệc Cưới Chính', isRepresentative: true }] },
+          h(LiveGuestsDirectory)
+        )
+      )
+    );
+
+    expect(html).toContain('bg-[#173C33]');
+    expect(html).toContain('Danh sách khách mời');
+    expect(html).toContain('Tiệc Cưới Chính');
+    expect(html).toContain('Thêm khách mời');
+    expect(html).toContain('Thêm gia đình');
+    expect(html).toContain('Tổng khách mời');
+    expect(html).toContain('Đã xác nhận tham dự');
   });
 });

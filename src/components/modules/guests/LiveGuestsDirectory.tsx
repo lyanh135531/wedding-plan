@@ -554,57 +554,131 @@ export function LiveGuestsDirectory() {
     isOwner && detail ? attendance.some((row) => row.guest_id === detail.id) : false;
 
   return (
-    <section className="space-y-4" aria-busy={busy || refreshing}>
-      {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="eyebrow mb-1.5">Những người thương quý</p>
-          <h1 className="text-[26px] sm:text-[32px] font-medium leading-tight">Danh sách khách mời</h1>
-        </div>
-        {isOwner && (
-          <div className="flex flex-wrap items-center gap-2">
-            <Button leftIcon={<Plus className="w-4 h-4" />} onClick={() => setAddGuest(true)}>
-              Thêm khách mời
-            </Button>
-            <Button variant="secondary" disabled={!eventId} onClick={() => setAddFamily(true)}>
-              Thêm gia đình
-            </Button>
+    <section className="max-w-7xl mx-auto space-y-5" aria-busy={busy || refreshing}>
+      {/* Hero Forest Emerald Header */}
+      <div className="relative overflow-hidden rounded-2xl bg-[#173C33] text-white px-5 py-5 sm:px-7 sm:py-6 shadow-[0_14px_34px_-16px_rgba(23,60,51,0.38)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-14 -top-14 h-52 w-52 rounded-full bg-[#D4BF8F]/15 blur-2xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-12 left-1/3 h-40 w-40 rounded-full bg-white/5 blur-2xl"
+        />
+
+        <div className="relative space-y-5">
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+            <div className="space-y-2 min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-[#D4BF8F]/30 px-3 py-0.5 text-[11px] font-medium tracking-wide text-[#EFE1BE]">
+                  <Users className="w-3 h-3 text-[#D4BF8F]" aria-hidden="true" />
+                  Những người thương quý
+                </span>
+                <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-0.5 text-[11px] text-white/85">
+                  Buổi: {event?.name || 'Chưa có buổi lễ'}
+                </span>
+              </div>
+
+              <h1 className="font-serif text-2xl sm:text-[30px] font-medium tracking-tight text-white leading-tight">
+                Danh sách khách mời
+              </h1>
+              <p className="text-xs sm:text-sm text-white/75 max-w-2xl">
+                Quản lý danh sách mời, trạng thái xác nhận tham dự (RSVP), nhu cầu chỗ ngồi và suất ăn theo từng buổi lễ.
+              </p>
+            </div>
+
+            {isOwner && (
+              <div className="flex flex-wrap items-center gap-2 shrink-0 self-start">
+                <button
+                  type="button"
+                  onClick={() => setAddGuest(true)}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-control bg-[#D4BF8F] text-[#173C33] hover:bg-[#DFCE9F] px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-xs transition-colors"
+                >
+                  <Plus className="w-4 h-4" aria-hidden="true" />
+                  Thêm khách mời
+                </button>
+                <button
+                  type="button"
+                  disabled={!eventId}
+                  onClick={() => setAddFamily(true)}
+                  className="inline-flex items-center justify-center rounded-control bg-white/10 text-white border border-white/20 hover:bg-white/15 disabled:opacity-50 px-3.5 py-2.5 text-xs sm:text-sm font-medium transition-colors"
+                >
+                  Thêm gia đình
+                </button>
+              </div>
+            )}
           </div>
-        )}
+
+          {/* 4 Glass RSVP KPI Tiles */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <button
+              type="button"
+              onClick={() => setRsvpFilter('all')}
+              className="text-left rounded-xl bg-white/10 border border-white/15 hover:bg-white/15 px-3.5 py-2.5 transition-colors"
+            >
+              <span className="text-[11px] text-white/70 block">Tổng khách mời</span>
+              <span className="text-lg sm:text-xl font-semibold text-white tabular-nums block mt-0.5">
+                {loading && guests.length === 0 ? '—' : `${stats.total} khách`}
+              </span>
+              <span className="text-[11px] text-white/65 block mt-0.5">
+                Xem toàn bộ danh sách
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setRsvpFilter('accepted')}
+              className="text-left rounded-xl bg-white/10 border border-[#D4BF8F]/35 hover:bg-white/15 px-3.5 py-2.5 transition-colors"
+            >
+              <span className="text-[11px] text-white/70 block">Đã xác nhận tham dự</span>
+              <span className="text-lg sm:text-xl font-semibold text-[#EFE1BE] tabular-nums block mt-0.5">
+                {loading && guests.length === 0 ? '—' : `${stats.accepted} khách`}
+              </span>
+              <span className="text-[11px] text-white/65 block mt-0.5">
+                Sẵn sàng xếp bàn &amp; suất ăn
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setRsvpFilter('pending_reply')}
+              className="text-left rounded-xl bg-white/10 border border-white/15 hover:bg-white/15 px-3.5 py-2.5 transition-colors"
+            >
+              <span className="text-[11px] text-white/70 block">Đang chờ phản hồi</span>
+              <span className="text-lg sm:text-xl font-semibold text-white tabular-nums block mt-0.5">
+                {loading && guests.length === 0 ? '—' : `${stats.pending} khách`}
+              </span>
+              <span className="text-[11px] text-white/65 block mt-0.5">
+                Cần hỏi thăm / nhắc xác nhận
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setRsvpFilter('uninvited')}
+              className="text-left rounded-xl bg-white/10 border border-white/15 hover:bg-white/15 px-3.5 py-2.5 transition-colors"
+            >
+              <span className="text-[11px] text-white/70 block">Chưa gửi mời</span>
+              <span className="text-lg sm:text-xl font-semibold text-white tabular-nums block mt-0.5">
+                {loading && guests.length === 0 ? '—' : `${stats.uninvited} khách`}
+              </span>
+              <span className="text-[11px] text-white/65 block mt-0.5">
+                {stats.declined} không tham dự
+              </span>
+            </button>
+          </div>
+        </div>
       </div>
 
       {/* Unified Control Bar */}
       <div className="surface-card p-4 space-y-3">
-        {/* Top strip: Event context + counters + secondary owner tools */}
+        {/* Top strip: Active filter summary + Duplicate review */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-border-subtle/70">
-          <div className="flex flex-wrap items-center gap-2 text-xs text-text-muted">
-            <span>
-              Buổi: <strong className="font-medium text-text-main">{event?.name || 'Chưa có buổi lễ'}</strong>
-            </span>
-            {!loading && !error && (
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-medium tabular-nums">
-                  <Users className="w-3 h-3" aria-hidden="true" />
-                  {stats.total} khách
-                </span>
-                {stats.accepted > 0 && (
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-bg text-success font-medium tabular-nums">
-                    {stats.accepted} tham dự
-                  </span>
-                )}
-                {stats.pending > 0 && (
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-bg text-warning font-medium tabular-nums">
-                    {stats.pending} chờ
-                  </span>
-                )}
-                {stats.uninvited > 0 && (
-                  <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-page border border-border-subtle text-text-muted font-medium tabular-nums">
-                    {stats.uninvited} chưa mời
-                  </span>
-                )}
-              </div>
-            )}
-          </div>
+          <p className="text-xs text-text-muted">
+            {loading && guests.length === 0
+              ? 'Đang tải danh sách khách mời...'
+              : `Hiển thị ${shown.length} / ${stats.total} khách mời`}
+          </p>
 
           {isOwner && (
             <div className="flex flex-wrap items-center gap-3">
