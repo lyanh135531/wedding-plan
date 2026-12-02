@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import * as React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { RoleProvider } from '@/context/RoleContext';
+import { EventScopeProvider } from '@/context/EventScopeContext';
 import {
   SeatingManager,
   TableCard,
@@ -12,6 +13,7 @@ import {
   GuestSeatingItem,
 } from '@/components/modules/seating';
 import {
+  LiveSeatingWorkspace,
   computeSeatingStats,
   filterUnseatedGuests,
   filterSeatingTables,
@@ -503,6 +505,34 @@ describe('S18: Seating Screen & Components Unit Tests', () => {
       );
 
       expect(ordered.map((t) => t.id)).toEqual(['open-newest', 'open-old', 'full-old']);
+    });
+
+    it('renders LiveSeatingWorkspace luxury Forest Emerald hero and KPI cards', () => {
+      const html = renderToStaticMarkup(
+        h(
+          RoleProvider,
+          { initialRole: 'owner' },
+          h(
+            EventScopeProvider,
+            {
+              initialEvents: [
+                {
+                  id: '11111111-1111-4111-8111-111111111111',
+                  name: 'Tiệc Tối Thành Hôn',
+                  isRepresentative: true,
+                },
+              ],
+            },
+            h(LiveSeatingWorkspace)
+          )
+        )
+      );
+
+      expect(html).toContain('bg-[#173C33]');
+      expect(html).toContain('Sơ Đồ Xếp Bàn Tiệc');
+      expect(html).toContain('Tiệc Tối Thành Hôn');
+      expect(html).toContain('Thêm bàn tiệc');
+      expect(html).toContain('In sơ đồ bàn');
     });
   });
 });
