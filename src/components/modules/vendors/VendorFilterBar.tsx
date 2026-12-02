@@ -51,7 +51,7 @@ export const VendorFilterBar: React.FC<VendorFilterBarProps> = ({
     'div',
     {
       className:
-        'bg-surface rounded-card p-4 border border-border-subtle shadow-sm mb-6 space-y-3',
+        'surface-card p-4 space-y-3',
       role: 'search',
       'aria-label': 'Bộ lọc tìm kiếm nhà cung cấp',
     },
@@ -74,7 +74,7 @@ export const VendorFilterBar: React.FC<VendorFilterBarProps> = ({
             setLocalSearch(e.target.value),
           placeholder: 'Tìm theo tên nhà cung cấp, liên hệ, SĐT...',
           className:
-            'w-full pl-10 pr-10 py-2.5 bg-page border border-border-control rounded-control text-base text-text-main placeholder:text-text-muted/60 focus:outline-2 focus:outline-offset-2 focus:outline-focus min-h-[44px]',
+            'w-full pl-10 pr-10 py-2 bg-surface border border-border-control rounded-control text-sm text-text-main placeholder:text-text-muted/60 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary min-h-[44px]',
           'aria-label': 'Tìm kiếm nhà cung cấp',
         }),
         localSearch &&

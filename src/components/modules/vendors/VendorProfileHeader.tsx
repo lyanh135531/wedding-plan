@@ -33,17 +33,22 @@ export const VendorProfileHeader: React.FC<VendorProfileHeaderProps> = ({
     'div',
     {
       className:
-        'bg-surface rounded-card p-6 border border-border-subtle shadow-sm mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4',
+        'relative overflow-hidden rounded-2xl bg-[#173C33] text-white px-5 py-5 sm:px-7 sm:py-6 mb-6 shadow-[0_14px_34px_-16px_rgba(23,60,51,0.38)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4',
     },
+    React.createElement('div', {
+      'aria-hidden': 'true',
+      className:
+        'pointer-events-none absolute -right-14 -top-14 h-52 w-52 rounded-full bg-[#D4BF8F]/15 blur-2xl',
+    }),
     React.createElement(
       'div',
-      { className: 'space-y-2' },
+      { className: 'relative space-y-2 min-w-0' },
       React.createElement(
         'div',
-        { className: 'flex items-center gap-3 flex-wrap' },
+        { className: 'flex items-center gap-2.5 flex-wrap' },
         React.createElement(
           'h1',
-          { className: 'text-2xl md:text-3xl font-serif font-semibold text-primary-luxury tracking-tight' },
+          { className: 'text-2xl md:text-3xl font-serif font-medium text-white tracking-tight' },
           vendor.name
         ),
         React.createElement(StatusBadge, {
@@ -54,7 +59,7 @@ export const VendorProfileHeader: React.FC<VendorProfileHeaderProps> = ({
           'span',
           {
             className:
-              'text-xs text-text-muted bg-page px-2.5 py-1 rounded-full border border-border-subtle font-medium',
+              'text-xs text-[#EFE1BE] bg-white/10 px-2.5 py-0.5 rounded-full border border-white/15 font-medium',
           },
           serviceLabel
         ),
@@ -63,16 +68,16 @@ export const VendorProfileHeader: React.FC<VendorProfileHeaderProps> = ({
             'span',
             {
               className:
-                'inline-flex items-center gap-1 text-xs text-accent bg-accent/10 px-2.5 py-1 rounded-full border border-accent/30 font-semibold',
+                'inline-flex items-center gap-1 text-xs text-[#EFE1BE] bg-[#D4BF8F]/20 px-2.5 py-0.5 rounded-full border border-[#D4BF8F]/40 font-semibold',
             },
-            React.createElement(Star, { className: 'w-3.5 h-3.5 fill-accent text-accent', 'aria-hidden': 'true' }),
+            React.createElement(Star, { className: 'w-3.5 h-3.5 fill-[#D4BF8F] text-[#D4BF8F]', 'aria-hidden': 'true' }),
             `${vendor.rating} / 5 sao`
           )
       ),
       vendor.address &&
         React.createElement(
           'p',
-          { className: 'text-sm text-text-muted' },
+          { className: 'text-xs sm:text-sm text-white/75' },
           vendor.address
         )
     ),
@@ -81,13 +86,13 @@ export const VendorProfileHeader: React.FC<VendorProfileHeaderProps> = ({
     isOwner &&
       React.createElement(
         'div',
-        { className: 'flex items-center gap-2.5 flex-wrap self-stretch md:self-auto shrink-0' },
+        { className: 'relative flex items-center gap-2 flex-wrap self-stretch md:self-auto shrink-0' },
         React.createElement(
           Button,
           {
             variant: 'secondary',
             onClick: onEditClick,
-            className: 'min-h-[44px]',
+            className: 'min-h-[44px] bg-white/10 hover:bg-white/20 text-white border-white/20',
             leftIcon: React.createElement(Edit3, { className: 'w-4 h-4', 'aria-hidden': 'true' }),
           },
           'Sửa thông tin'
@@ -97,7 +102,7 @@ export const VendorProfileHeader: React.FC<VendorProfileHeaderProps> = ({
           {
             variant: 'ghost',
             onClick: onDeleteClick,
-            className: 'text-danger hover:bg-danger-bg min-h-[44px]',
+            className: 'text-[#FCA5A5] hover:bg-danger/30 min-h-[44px]',
             leftIcon: React.createElement(Trash2, { className: 'w-4 h-4', 'aria-hidden': 'true' }),
           },
           'Xóa'
@@ -106,7 +111,7 @@ export const VendorProfileHeader: React.FC<VendorProfileHeaderProps> = ({
           Button,
           {
             variant: 'primary',
-            className: 'bg-accent hover:bg-accent-hover text-white min-h-[44px]',
+            className: 'bg-[#D4BF8F] hover:bg-[#DFCE9F] border-[#D4BF8F] hover:border-[#DFCE9F] text-[#173C33] font-semibold min-h-[44px]',
             onClick: onAddQuoteClick,
             leftIcon: React.createElement(Plus, { className: 'w-4 h-4', 'aria-hidden': 'true' }),
           },

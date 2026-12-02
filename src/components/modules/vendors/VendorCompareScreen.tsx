@@ -156,22 +156,30 @@ export const VendorCompareScreen: React.FC<VendorCompareScreenProps> = ({
     React.createElement(
       'div',
       { className: 'space-y-6 pb-20' },
-      // Header
+      // Hero Forest Emerald Header
       React.createElement(
-        'div',
-        { className: 'flex items-center justify-between gap-4 flex-wrap' },
+        'section',
+        {
+          className:
+            'relative overflow-hidden rounded-2xl bg-[#173C33] text-white px-5 py-5 sm:px-7 sm:py-6 shadow-[0_14px_34px_-16px_rgba(23,60,51,0.38)] flex items-start md:items-center justify-between gap-4 flex-wrap',
+        },
+        React.createElement('div', {
+          'aria-hidden': 'true',
+          className:
+            'pointer-events-none absolute -right-14 -top-14 h-52 w-52 rounded-full bg-[#D4BF8F]/15 blur-2xl',
+        }),
         React.createElement(
           'div',
-          null,
+          { className: 'relative space-y-1.5 min-w-0' },
           React.createElement(
             'h1',
-            { className: 'text-2xl lg:text-3xl font-bold text-text-main tracking-tight flex items-center gap-2.5' },
-            React.createElement(GitCompare, { className: 'w-7 h-7 text-primary', 'aria-hidden': 'true' }),
+            { className: 'text-2xl lg:text-3xl font-serif font-medium text-white tracking-tight flex items-center gap-2.5' },
+            React.createElement(GitCompare, { className: 'w-6 h-6 text-[#D4BF8F] shrink-0', 'aria-hidden': 'true' }),
             'Bảng So Sánh Báo Giá & Sảnh Tiệc'
           ),
           React.createElement(
             'p',
-            { className: 'text-sm text-text-muted mt-1' },
+            { className: 'text-xs sm:text-sm text-white/75' },
             'Đối chiếu trực tiếp 2–4 gói dịch vụ trên cùng kịch bản giả định, chuẩn hóa thuế phí và sức chứa sảnh tiệc.'
           )
         ),
@@ -180,6 +188,7 @@ export const VendorCompareScreen: React.FC<VendorCompareScreenProps> = ({
           {
             variant: 'secondary',
             onClick: () => router.push('/vendors'),
+            className: 'relative bg-white/10 hover:bg-white/20 text-white border-white/20 shrink-0',
             leftIcon: React.createElement(ArrowLeft, { className: 'w-4 h-4', 'aria-hidden': 'true' }),
           },
           'Quay lại danh mục đối tác'

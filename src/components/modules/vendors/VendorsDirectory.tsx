@@ -120,41 +120,65 @@ export const VendorsDirectory: React.FC<VendorsDirectoryProps> = ({
 
   return React.createElement(
     'div',
-    { className: 'space-y-6 pb-20' },
+    { className: 'max-w-7xl mx-auto space-y-5 pb-20' },
     loadError && React.createElement('p', { role: 'alert', className: 'text-danger' }, loadError),
-    // Header action row
+    // Hero Forest Emerald Header
     React.createElement(
-      'div',
-      { className: 'flex items-center justify-between gap-4 flex-wrap' },
+      'section',
+      {
+        className:
+          'relative overflow-hidden rounded-2xl bg-[#173C33] text-white px-5 py-5 sm:px-7 sm:py-6 shadow-[0_14px_34px_-16px_rgba(23,60,51,0.38)]',
+      },
+      React.createElement('div', {
+        'aria-hidden': 'true',
+        className:
+          'pointer-events-none absolute -right-14 -top-14 h-52 w-52 rounded-full bg-[#D4BF8F]/15 blur-2xl',
+      }),
+      React.createElement('div', {
+        'aria-hidden': 'true',
+        className:
+          'pointer-events-none absolute -bottom-12 left-1/3 h-40 w-40 rounded-full bg-white/5 blur-2xl',
+      }),
       React.createElement(
         'div',
-        null,
+        { className: 'relative flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4' },
         React.createElement(
-          'h1',
-          { className: 'text-2xl lg:text-3xl font-bold text-text-main tracking-tight' },
-          'Danh Mục Nhà Cung Cấp & Địa Điểm'
+          'div',
+          { className: 'space-y-2 min-w-0' },
+          React.createElement(
+            'div',
+            {
+              className:
+                'inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-[#D4BF8F]/30 px-3 py-0.5 text-[11px] font-medium tracking-wide text-[#EFE1BE]',
+            },
+            'Đối tác & nhà cung cấp cưới'
+          ),
+          React.createElement(
+            'h1',
+            { className: 'font-serif text-2xl sm:text-[30px] font-medium text-white tracking-tight leading-tight' },
+            'Danh Mục Nhà Cung Cấp & Địa Điểm'
+          ),
+          React.createElement(
+            'p',
+            { className: 'text-xs sm:text-sm text-white/75 max-w-2xl' },
+            isFamily
+              ? 'Chế độ Người nhà (Chỉ xem) — Tra cứu danh bạ và đầu mối liên hệ của các đối tác tiệc cưới.'
+              : 'Quản lý thông tin đối tác, đàm phán hợp đồng, bảo toàn phiên bản báo giá và chuẩn hóa chi phí.'
+          )
         ),
-        React.createElement(
-          'p',
-          { className: 'text-sm text-text-muted mt-1' },
-          isFamily
-            ? 'Chế độ Người nhà (Chỉ xem) — Tra cứu danh bạ và đầu mối liên hệ của các đối tác tiệc cưới.'
-            : 'Quản lý thông tin đối tác, đàm phán hợp đồng, bảo toàn phiên bản báo giá và chuẩn hóa chi phí.'
-        )
-      ),
-
-      // Add Vendor Button (Strict AT03, AT41: Hidden for Family View)
-      isOwner &&
-        React.createElement(
-          Button,
-          {
-            variant: 'primary',
-            onClick: () => setIsAddModalOpen(true),
-            className: 'min-h-[44px]',
-            leftIcon: React.createElement(Plus, { className: 'w-4 h-4', 'aria-hidden': 'true' }),
-          },
-          'Thêm nhà cung cấp'
-        )
+        isOwner &&
+          React.createElement(
+            Button,
+            {
+              variant: 'primary',
+              onClick: () => setIsAddModalOpen(true),
+              className:
+                'min-h-[44px] bg-[#D4BF8F] hover:bg-[#DFCE9F] border-[#D4BF8F] hover:border-[#DFCE9F] text-[#173C33] font-semibold shrink-0 self-start',
+              leftIcon: React.createElement(Plus, { className: 'w-4 h-4', 'aria-hidden': 'true' }),
+            },
+            'Thêm nhà cung cấp'
+          )
+      )
     ),
 
     // Counters Bar
