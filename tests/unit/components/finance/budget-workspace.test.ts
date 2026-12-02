@@ -249,6 +249,7 @@ describe('Budget Workspace Helpers & Luxury UI', () => {
       )
     );
 
+    expect(html).toContain('bg-[#173C33]');
     expect(html).toContain('Ngân Sách &amp; Chi Tiêu');
     expect(html).toContain('Thêm danh mục');
     expect(html).toContain('Thêm khoản chi');

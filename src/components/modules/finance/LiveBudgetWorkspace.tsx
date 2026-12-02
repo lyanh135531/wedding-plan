@@ -16,7 +16,6 @@ import {
 import { useEventScope } from '@/context/EventScopeContext';
 import { allPages, api } from '@/lib/api/request';
 import { formatVND } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
 import { StatusBadge } from '@/components/ui/status-badge';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Pagination } from '@/components/ui/pagination';
@@ -220,147 +219,166 @@ export function LiveBudgetWorkspace() {
   );
 
   return (
-    <section className="space-y-4" aria-busy={refreshing}>
-      {/* Compact Luxury Overview & Progress Strip */}
-      <div className="surface-card p-4 sm:p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2.5 min-w-0">
-            <h2 className="font-serif text-xl sm:text-[22px] font-medium text-primary-luxury tracking-tight">
-              Ngân Sách & Chi Tiêu
-            </h2>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-page border border-border-subtle text-[11px] font-medium text-text-muted">
-              {scopeLabel}
-            </span>
-            {!loading && !error && stats.missingPricesCount > 0 && (
+    <section className="max-w-7xl mx-auto space-y-5" aria-busy={refreshing}>
+      {/* Hero Forest Emerald Overview & Progress Strip */}
+      <div className="relative overflow-hidden rounded-2xl bg-[#173C33] text-white px-5 py-5 sm:px-7 sm:py-6 shadow-[0_14px_34px_-16px_rgba(23,60,51,0.38)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-14 -top-14 h-52 w-52 rounded-full bg-[#D4BF8F]/15 blur-2xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-12 left-1/3 h-40 w-40 rounded-full bg-white/5 blur-2xl"
+        />
+
+        <div className="relative space-y-5">
+          <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+            <div className="space-y-2 min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-[#D4BF8F]/30 px-3 py-0.5 text-[11px] font-medium tracking-wide text-[#EFE1BE]">
+                  <Wallet className="w-3 h-3 text-[#D4BF8F]" aria-hidden="true" />
+                  Quản trị ngân sách cưới
+                </span>
+                <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-0.5 text-[11px] text-white/85">
+                  {scopeLabel}
+                </span>
+                {!loading && !error && stats.missingPricesCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setStatusFilter('missing_price')}
+                    className="inline-flex items-center gap-1 rounded-full bg-[#D4BF8F]/20 border border-[#D4BF8F]/45 px-2.5 py-0.5 text-[11px] font-semibold text-[#EFE1BE] hover:bg-[#D4BF8F]/30 transition-colors"
+                  >
+                    <AlertTriangle className="w-3 h-3 text-[#D4BF8F]" aria-hidden="true" />
+                    Tạm tính · {stats.missingPricesCount} khoản thiếu giá
+                  </button>
+                )}
+              </div>
+
+              <h1 className="font-serif text-2xl sm:text-[30px] font-medium tracking-tight text-white leading-tight">
+                Ngân Sách &amp; Chi Tiêu
+              </h1>
+              <p className="text-xs sm:text-sm text-white/75 max-w-2xl">
+                Kiểm soát ngân sách theo từng hạng mục, giá trị hợp đồng cam kết, số tiền đã thanh toán và phần nghĩa vụ còn lại.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0 self-start">
               <button
                 type="button"
-                onClick={() => setStatusFilter('missing_price')}
-                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-warning-bg border border-warning/25 text-[11px] font-semibold text-warning hover:opacity-90 transition-opacity"
+                disabled={loading}
+                onClick={() => setCategoryModalTarget(null)}
+                className="inline-flex items-center justify-center gap-1.5 rounded-control bg-white/10 text-white border border-white/20 hover:bg-white/15 disabled:opacity-50 px-3.5 py-2.5 text-xs sm:text-sm font-medium transition-colors"
               >
-                <AlertTriangle className="w-3 h-3" aria-hidden="true" />
-                Tạm tính · {stats.missingPricesCount} khoản thiếu giá
+                <Layers className="w-4 h-4 text-[#D4BF8F]" aria-hidden="true" />
+                Thêm danh mục
               </button>
-            )}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <Button
-              size="sm"
-              variant="secondary"
-              leftIcon={<Layers className="w-3.5 h-3.5" aria-hidden="true" />}
-              disabled={loading}
-              onClick={() => setCategoryModalTarget(null)}
-              className="h-9 min-h-[36px] px-3 text-xs"
-            >
-              Thêm danh mục
-            </Button>
-            <Button
-              size="sm"
-              variant="primary"
-              leftIcon={<Plus className="w-3.5 h-3.5" aria-hidden="true" />}
-              disabled={loading || categories.length === 0}
-              onClick={() => setCostModalTarget(null)}
-              className="h-9 min-h-[36px] px-3.5 text-xs"
-            >
-              Thêm khoản chi
-            </Button>
-          </div>
-        </div>
-
-        {/* 4 Editorial KPI Tiles */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-          <div className="rounded-xl bg-[#FAF8F4] border border-[#ECE7DC] px-3.5 py-3">
-            <span className="text-[11px] font-medium text-text-muted block">
-              Ngân sách dự kiến
-            </span>
-            <span className="text-base sm:text-lg font-semibold text-primary-luxury tabular-nums block mt-0.5">
-              {loading || error ? '—' : formatVND(stats.totalAllocated)}
-            </span>
-            <span className="text-[11px] text-text-muted block mt-0.5">
-              {stats.targetBudget !== null && stats.targetBudget > 0n
-                ? `Mục tiêu: ${formatVND(stats.targetBudget)}`
-                : `${categories.length} danh mục phân bổ`}
-            </span>
-          </div>
-
-          <div className="rounded-xl bg-[#FAF8F4] border border-[#ECE7DC] px-3.5 py-3">
-            <span className="text-[11px] font-medium text-text-muted block">
-              Tổng chi dự báo
-            </span>
-            <span className="text-base sm:text-lg font-semibold text-text-main tabular-nums block mt-0.5">
-              {loading || error ? '—' : formatVND(stats.totalProjectedCost)}
-            </span>
-            <span className="text-[11px] text-text-muted block mt-0.5 tabular-nums">
-              {scopedCosts.length} khoản chi ghi nhận
-            </span>
-          </div>
-
-          <div
-            data-testid="net-paid"
-            className="rounded-xl bg-[#F3F8F5] border border-[#D4E3DA] px-3.5 py-3"
-          >
-            <span className="text-[11px] font-medium text-[#2E5A4C] block">
-              Đã thanh toán
-            </span>
-            <span className="text-base sm:text-lg font-semibold text-[#173C33] tabular-nums block mt-0.5">
-              {loading || error ? '—' : formatVND(stats.totalNetPaid)}
-            </span>
-            <span className="text-[11px] text-[#3B6B5C] block mt-0.5 tabular-nums">
-              {stats.paidPercent}% tổng khung
-            </span>
-          </div>
-
-          <div className="rounded-xl bg-[#FAF8F4] border border-[#ECE7DC] px-3.5 py-3">
-            <span className="text-[11px] font-medium text-text-muted block">
-              Còn cần chuẩn bị
-            </span>
-            <span className="text-base sm:text-lg font-semibold text-text-main tabular-nums block mt-0.5">
-              {loading || error ? '—' : formatVND(stats.totalProjectedRemaining)}
-            </span>
-            <span className="text-[11px] text-text-muted block mt-0.5 tabular-nums">
-              {stats.totalSurplusPaid > 0n
-                ? `Trả dư: ${formatVND(stats.totalSurplusPaid)}`
-                : 'Nghĩa vụ dự báo còn lại'}
-            </span>
-          </div>
-        </div>
-
-        {/* Hairline Multi-Segment Progress Bar */}
-        {!loading && !error && stats.budgetCap > 0n && (
-          <div className="space-y-1.5">
-            <div className="relative h-2 w-full rounded-full bg-[#EFECE5] overflow-hidden">
-              <div
-                className="absolute inset-y-0 left-0 rounded-full bg-[#D4BF8F] transition-all duration-300"
-                style={{ width: `${stats.projectedPercent}%` }}
-              />
-              <div
-                className="absolute inset-y-0 left-0 rounded-full bg-[#173C33] transition-all duration-300"
-                style={{ width: `${stats.paidPercent}%` }}
-              />
+              <button
+                type="button"
+                disabled={loading || categories.length === 0}
+                onClick={() => setCostModalTarget(null)}
+                className="inline-flex items-center justify-center gap-1.5 rounded-control bg-[#D4BF8F] text-[#173C33] hover:bg-[#DFCE9F] disabled:opacity-50 px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-xs transition-colors"
+              >
+                <Plus className="w-4 h-4" aria-hidden="true" />
+                Thêm khoản chi
+              </button>
             </div>
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-text-muted tabular-nums">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#173C33]" aria-hidden="true" />
-                  Đã thanh toán ({stats.paidPercent}%)
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#D4BF8F]" aria-hidden="true" />
-                  Đã cam kết ({stats.projectedPercent}%)
-                </span>
+          </div>
+
+          {/* 4 Glass Editorial KPI Tiles */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+            <div className="rounded-xl bg-white/10 border border-white/15 px-3.5 py-2.5">
+              <span className="text-[11px] font-medium text-white/70 block">
+                Ngân sách dự kiến
+              </span>
+              <span className="text-lg sm:text-xl font-semibold text-white tabular-nums block mt-0.5">
+                {loading || error ? '—' : formatVND(stats.totalAllocated)}
+              </span>
+              <span className="text-[11px] text-white/65 block mt-0.5">
+                {stats.targetBudget !== null && stats.targetBudget > 0n
+                  ? `Mục tiêu: ${formatVND(stats.targetBudget)}`
+                  : `${categories.length} danh mục phân bổ`}
+              </span>
+            </div>
+
+            <div className="rounded-xl bg-white/10 border border-white/15 px-3.5 py-2.5">
+              <span className="text-[11px] font-medium text-white/70 block">
+                Tổng chi dự báo
+              </span>
+              <span className="text-lg sm:text-xl font-semibold text-white tabular-nums block mt-0.5">
+                {loading || error ? '—' : formatVND(stats.totalProjectedCost)}
+              </span>
+              <span className="text-[11px] text-white/65 block mt-0.5 tabular-nums">
+                {scopedCosts.length} khoản chi ghi nhận
+              </span>
+            </div>
+
+            <div
+              data-testid="net-paid"
+              className="rounded-xl bg-white/10 border border-[#D4BF8F]/35 px-3.5 py-2.5"
+            >
+              <span className="text-[11px] font-medium text-white/75 block">
+                Đã thanh toán
+              </span>
+              <span className="text-lg sm:text-xl font-semibold text-[#EFE1BE] tabular-nums block mt-0.5">
+                {loading || error ? '—' : formatVND(stats.totalNetPaid)}
+              </span>
+              <span className="text-[11px] text-white/70 block mt-0.5 tabular-nums">
+                {stats.paidPercent}% tổng khung
+              </span>
+            </div>
+
+            <div className="rounded-xl bg-white/10 border border-white/15 px-3.5 py-2.5">
+              <span className="text-[11px] font-medium text-white/70 block">
+                Còn cần chuẩn bị
+              </span>
+              <span className="text-lg sm:text-xl font-semibold text-white tabular-nums block mt-0.5">
+                {loading || error ? '—' : formatVND(stats.totalProjectedRemaining)}
+              </span>
+              <span className="text-[11px] text-white/65 block mt-0.5 tabular-nums">
+                {stats.totalSurplusPaid > 0n
+                  ? `Trả dư: ${formatVND(stats.totalSurplusPaid)}`
+                  : 'Nghĩa vụ dự báo còn lại'}
+              </span>
+            </div>
+          </div>
+
+          {/* Hairline Multi-Segment Progress Bar */}
+          {!loading && !error && stats.budgetCap > 0n && (
+            <div className="space-y-1.5 pt-0.5">
+              <div className="relative h-2 w-full rounded-full bg-white/15 overflow-hidden">
+                <div
+                  className="absolute inset-y-0 left-0 rounded-full bg-[#D4BF8F]/55 transition-all duration-300"
+                  style={{ width: `${stats.projectedPercent}%` }}
+                />
+                <div
+                  className="absolute inset-y-0 left-0 rounded-full bg-[#EFE1BE] transition-all duration-300"
+                  style={{ width: `${stats.paidPercent}%` }}
+                />
               </div>
-              {stats.overBudgetAmount > 0n ? (
-                <span className="font-semibold text-danger">
-                  Vượt dự kiến {formatVND(stats.overBudgetAmount)}
-                </span>
-              ) : stats.totalAllocated > 0n ? (
-                <span className="font-medium text-primary">
-                  Còn trống khung {formatVND(stats.totalAllocated - stats.totalProjectedCost)}
-                </span>
-              ) : null}
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-white/75 tabular-nums">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-[#EFE1BE]" aria-hidden="true" />
+                    Đã thanh toán ({stats.paidPercent}%)
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-[#D4BF8F]/75" aria-hidden="true" />
+                    Đã cam kết ({stats.projectedPercent}%)
+                  </span>
+                </div>
+                {stats.overBudgetAmount > 0n ? (
+                  <span className="font-semibold text-[#FCD34D]">
+                    Vượt dự kiến {formatVND(stats.overBudgetAmount)}
+                  </span>
+                ) : stats.totalAllocated > 0n ? (
+                  <span className="font-medium text-[#EFE1BE]">
+                    Còn trống khung {formatVND(stats.totalAllocated - stats.totalProjectedCost)}
+                  </span>
+                ) : null}
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {/* Interactive Compact Category Strip */}
