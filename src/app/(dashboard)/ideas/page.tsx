@@ -1,4 +1,21 @@
 'use client';
+
+import * as React from 'react';
 import { PageShell } from '@/components/layout/PageShell';
-import { LivePlanningWorkspace } from '@/components/modules/LivePlanningWorkspace';
-export default function Page(){return <PageShell title="Ý tưởng cưới" showScopeSelector><LivePlanningWorkspace module="ideas"/></PageShell>;}
+import { LiveIdeasWorkspace } from '@/components/modules/ideas/LiveIdeasWorkspace';
+
+export default function IdeasPage() {
+  return (
+    <PageShell
+      title="Ý Tưởng Cưới"
+      breadcrumbs={[
+        { label: 'Trang chủ', href: '/overview' },
+        { label: 'Ý tưởng cưới', href: '/ideas' },
+      ]}
+      showScopeSelector
+      maxWidth="standard"
+    >
+      <LiveIdeasWorkspace />
+    </PageShell>
+  );
+}

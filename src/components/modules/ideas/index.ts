@@ -4,3 +4,7 @@ export * from './IdeaCard';
 export * from './AddEditIdeaModal';
 export * from './CreateTaskOrCostPreviewModal';
 export * from './IdeasScreen';
+export * from './ideaHelpers';
+export * from './LiveIdeaModal';
+export * from './LiveIdeaPromoteModal';
+export * from './LiveIdeasWorkspace';
