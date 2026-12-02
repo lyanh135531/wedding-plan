@@ -1,5 +1,21 @@
 'use client';
+
+import * as React from 'react';
 import { PageShell } from '@/components/layout/PageShell';
-import { EventWorkspace } from '@/components/common/ResourceWorkspace';
-import { GiftsDashboard } from '@/components/modules/gifts/GiftsDashboard';
-export default function Page(){return <PageShell title="Quà mừng & Đối soát" showScopeSelector><EventWorkspace>{eventId=><GiftsDashboard eventId={eventId}/>}</EventWorkspace></PageShell>;}
+import { LiveGiftsWorkspace } from '@/components/modules/gifts/GiftsDashboard';
+
+export default function GiftsPage() {
+  return (
+    <PageShell
+      title="Quà Mừng & Đối Soát"
+      breadcrumbs={[
+        { label: 'Trang chủ', href: '/overview' },
+        { label: 'Quà mừng', href: '/gifts' },
+      ]}
+      showScopeSelector
+      maxWidth="standard"
+    >
+      <LiveGiftsWorkspace />
+    </PageShell>
+  );
+}
